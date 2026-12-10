@@ -1,0 +1,44 @@
+name: Build APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Montar estrutura do projeto
+        run: |
+          mkdir -p proj
+          for f in *; do
+            [ -f "$f" ] || continue
+            case "$f" in
+              README.md|build.yml) continue ;;
+            esac
+            dest="proj/$(echo "$f" | sed 's|__|/|g')"
+            mkdir -p "$(dirname "$dest")"
+            cp "$f" "$dest"
+          done
+          find proj -type f
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: 8.5
+
+      - name: Compilar APK
+        working-directory: proj
+        run: gradle assembleDebug --no-daemon
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ESP32TerminalBridge-apk
+          path: proj/app/build/outputs/apk/debug/app-debug.apk

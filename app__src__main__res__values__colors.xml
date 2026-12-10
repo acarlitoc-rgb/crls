@@ -1,0 +1,7 @@
+<resources>
+    <color name="bg">#FF000000</color>
+    <color name="gold">#FFC8A27A</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="gray">#FF999999</color>
+    <color name="dark_gray">#FF666666</color>
+</resources>

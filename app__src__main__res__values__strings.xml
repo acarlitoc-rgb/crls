@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">ESP32 Terminal Bridge</string>
+    <string name="connect">Conectar</string>
+    <string name="disconnect">Desconectar</string>
+    <string name="notif_permission">Permissão de Notificações</string>
+    <string name="send_test">Enviar Teste</string>
+    <string name="test_hint">Texto de teste para o OLED</string>
+</resources>
